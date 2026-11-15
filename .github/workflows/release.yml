@@ -95,6 +95,7 @@ jobs:
                 -ldflags="-s -w -X github.com/riffdb/riffdb-openfga/internal/openfgarun.Commit=${commit} -X github.com/riffdb/riffdb-openfga/internal/openfgarun.Date=${build_date}" \
                 -o "$stage/openfga-riffdb" ./cmd/openfga-riffdb
             cp LICENSE README.md "$stage/" 2>/dev/null || cp README.md "$stage/"
+            cp -R riffdb.application.json riffdb.application.lock.json riffdb.toml riffdb generated src "$stage/"
             bin_archive="openfga-riffdb_${version}_${goos}_${goarch}.tar.gz"
             tar -C "$stage" -czf "$RUNNER_TEMP/release-out/$bin_archive" .
           done
