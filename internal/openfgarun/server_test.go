@@ -6,7 +6,9 @@ import (
 	"crypto/rand"
 	"crypto/rsa"
 	"encoding/base64"
+	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"math/big"
@@ -15,6 +17,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 	"time"
 
@@ -22,12 +25,16 @@ import (
 	openfgav1 "github.com/openfga/api/proto/openfga/v1"
 	"github.com/openfga/openfga/pkg/logger"
 	serverconfig "github.com/openfga/openfga/pkg/server/config"
+	"github.com/openfga/openfga/pkg/storage"
 	"github.com/openfga/openfga/pkg/storage/memory"
 	"github.com/spf13/viper"
 	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
 	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
 
 	riffdbopenfga "github.com/riffdb/riffdb-openfga"
+	riffdb "riffdb.dev/application"
 )
 
 func freeTCPAddr(t *testing.T) string {
@@ -356,4 +363,307 @@ func waitForHTTPReady(t *testing.T, url string) {
 		time.Sleep(25 * time.Millisecond)
 	}
 	t.Fatalf("timed out waiting for %s to become ready", url)
+}
+
+type recordedLogEntry struct {
+	Level   string
+	Message string
+	Fields  map[string]any
+}
+
+type recordingLogger struct {
+	mu      sync.Mutex
+	entries []recordedLogEntry
+}
+
+func (l *recordingLogger) record(level, msg string, fields ...zap.Field) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	fieldMap := make(map[string]any, len(fields))
+	for _, f := range fields {
+		if f.String != "" {
+			fieldMap[f.Key] = f.String
+		} else if f.Integer != 0 {
+			fieldMap[f.Key] = f.Integer
+		} else if f.Interface != nil {
+			fieldMap[f.Key] = fmt.Sprintf("%v", f.Interface)
+		} else {
+			fieldMap[f.Key] = ""
+		}
+	}
+	l.entries = append(l.entries, recordedLogEntry{
+		Level:   level,
+		Message: msg,
+		Fields:  fieldMap,
+	})
+}
+
+func (l *recordingLogger) snapshot() []recordedLogEntry {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	out := make([]recordedLogEntry, len(l.entries))
+	copy(out, l.entries)
+	return out
+}
+
+func (l *recordingLogger) Debug(msg string, fields ...zap.Field) { l.record("DEBUG", msg, fields...) }
+func (l *recordingLogger) Info(msg string, fields ...zap.Field)  { l.record("INFO", msg, fields...) }
+func (l *recordingLogger) Warn(msg string, fields ...zap.Field)  { l.record("WARN", msg, fields...) }
+func (l *recordingLogger) Error(msg string, fields ...zap.Field) { l.record("ERROR", msg, fields...) }
+func (l *recordingLogger) Panic(msg string, fields ...zap.Field) { l.record("PANIC", msg, fields...) }
+func (l *recordingLogger) Fatal(msg string, fields ...zap.Field) { l.record("FATAL", msg, fields...) }
+func (l *recordingLogger) DebugWithContext(_ context.Context, msg string, fields ...zap.Field) {
+	l.record("DEBUG", msg, fields...)
+}
+func (l *recordingLogger) InfoWithContext(_ context.Context, msg string, fields ...zap.Field) {
+	l.record("INFO", msg, fields...)
+}
+func (l *recordingLogger) WarnWithContext(_ context.Context, msg string, fields ...zap.Field) {
+	l.record("WARN", msg, fields...)
+}
+func (l *recordingLogger) ErrorWithContext(_ context.Context, msg string, fields ...zap.Field) {
+	l.record("ERROR", msg, fields...)
+}
+func (l *recordingLogger) PanicWithContext(_ context.Context, msg string, fields ...zap.Field) {
+	l.record("PANIC", msg, fields...)
+}
+func (l *recordingLogger) FatalWithContext(_ context.Context, msg string, fields ...zap.Field) {
+	l.record("FATAL", msg, fields...)
+}
+func (l *recordingLogger) With(fields ...zap.Field) logger.Logger {
+	return l
+}
+
+type failingReadDatastore struct {
+	storage.OpenFGADatastore
+	mu      sync.Mutex
+	readErr error
+}
+
+func (d *failingReadDatastore) setReadErr(err error) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.readErr = err
+}
+
+func (d *failingReadDatastore) ReadUserTuple(ctx context.Context, store string, filter storage.ReadUserTupleFilter, options storage.ReadUserTupleOptions) (*openfgav1.Tuple, error) {
+	d.mu.Lock()
+	err := d.readErr
+	d.mu.Unlock()
+	if err != nil {
+		return nil, err
+	}
+	return d.OpenFGADatastore.ReadUserTuple(ctx, store, filter, options)
+}
+
+func (d *failingReadDatastore) Read(ctx context.Context, store string, filter storage.ReadFilter, options storage.ReadOptions) (storage.TupleIterator, error) {
+	d.mu.Lock()
+	err := d.readErr
+	d.mu.Unlock()
+	if err != nil {
+		return nil, err
+	}
+	return d.OpenFGADatastore.Read(ctx, store, filter, options)
+}
+
+func (d *failingReadDatastore) ReadStartingWithUser(ctx context.Context, store string, filter storage.ReadStartingWithUserFilter, options storage.ReadStartingWithUserOptions) (storage.TupleIterator, error) {
+	d.mu.Lock()
+	err := d.readErr
+	d.mu.Unlock()
+	if err != nil {
+		return nil, err
+	}
+	return d.OpenFGADatastore.ReadStartingWithUser(ctx, store, filter, options)
+}
+
+func TestRunnerInternalErrorDiagnosticsAreBoundedAndRedacted(t *testing.T) {
+	baseDS := memory.New()
+	defer baseDS.Close()
+	ds := &failingReadDatastore{OpenFGADatastore: baseDS}
+
+	grpcAddr := freeTCPAddr(t)
+	httpAddr := freeTCPAddr(t)
+
+	const (
+		secretBearerToken = "CANARY_SECRET_BEARER_TOKEN_9911"
+		secretUser        = "user:CANARY_SENSITIVE_USER_2233"
+		secretObject      = "document:CANARY_SENSITIVE_OBJECT_4455"
+		secretRawErr      = "CANARY_RAW_ERROR_DETAIL_6677"
+	)
+
+	cfg := serverconfig.DefaultConfig()
+	cfg.Datastore.Engine = "riffdb"
+	cfg.GRPC.Addr = grpcAddr
+	cfg.HTTP.Enabled = true
+	cfg.HTTP.Addr = httpAddr
+	cfg.Metrics.Enabled = false
+	cfg.Playground.Enabled = false
+	cfg.Authn.Method = "preshared"
+	cfg.Authn.AuthnPresharedKeyConfig = &serverconfig.AuthnPresharedKeyConfig{
+		Keys: []string{secretBearerToken},
+	}
+	cfg.ShutdownTimeout = 5 * time.Second
+
+	recLog := &recordingLogger{}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	srv := &ServerContext{
+		Logger:    recLog,
+		Datastore: ds,
+	}
+	errCh := make(chan error, 1)
+	go func() {
+		errCh <- srv.Run(ctx, cfg, DefaultRiffDBConfig())
+	}()
+
+	waitForHTTPReady(t, fmt.Sprintf("http://%s/healthz", httpAddr))
+
+	doPost := func(path, body string) (int, []byte) {
+		req, err := http.NewRequest(http.MethodPost, fmt.Sprintf("http://%s%s", httpAddr, path), bytes.NewBufferString(body))
+		require.NoError(t, err)
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Authorization", "Bearer "+secretBearerToken)
+		resp, err := http.DefaultClient.Do(req)
+		require.NoError(t, err)
+		respBody, err := io.ReadAll(resp.Body)
+		require.NoError(t, resp.Body.Close())
+		require.NoError(t, err)
+		return resp.StatusCode, respBody
+	}
+
+	status, storeBody := doPost("/stores", `{"name":"diag-store"}`)
+	require.Equal(t, http.StatusCreated, status, string(storeBody))
+	var storeResp openfgav1.CreateStoreResponse
+	require.NoError(t, protojson.Unmarshal(storeBody, &storeResp))
+	storeID := storeResp.GetId()
+
+	modelReq := `{"schema_version":"1.1","type_definitions":[{"type":"user"},{"type":"document","relations":{"viewer":{"this":{}}},"metadata":{"relations":{"viewer":{"directly_related_user_types":[{"type":"user"}]}}}}]}`
+	status, modelBody := doPost(fmt.Sprintf("/stores/%s/authorization-models", storeID), modelReq)
+	require.Equal(t, http.StatusCreated, status, string(modelBody))
+	var modelResp openfgav1.WriteAuthorizationModelResponse
+	require.NoError(t, protojson.Unmarshal(modelBody, &modelResp))
+	modelID := modelResp.GetAuthorizationModelId()
+
+	// Inject a RiffDB ApplicationError containing sensitive canary text in Message.
+	ds.setReadErr(&riffdb.ApplicationError{
+		Details: riffdb.ErrorDetails{
+			Code:           "RDB-PROTOCOL-0101",
+			Category:       "protocol",
+			Message:        "the RiffDB peer returned an invalid application response: " + secretRawErr,
+			Operation:      "riffdb_openfga_read_tuple_exact",
+			Retryability:   "not_retryable",
+			RecoveryAction: "inspect_peer_and_bindings",
+			TraceID:        "trace-0123456789abcdef",
+			IncidentID:     "incident-fedcba9876543210",
+		},
+	})
+
+	// 1. Unary Check failure must return standard OpenFGA 500 internal_error envelope
+	// and log bounded, redacted operator diagnostics.
+	checkBody := fmt.Sprintf(
+		`{"authorization_model_id":%q,"tuple_key":{"user":%q,"relation":"viewer","object":%q}}`,
+		modelID, secretUser, secretObject,
+	)
+	checkStatus, checkRespBytes := doPost(fmt.Sprintf("/stores/%s/check", storeID), checkBody)
+	require.Equal(t, http.StatusInternalServerError, checkStatus, string(checkRespBytes))
+	require.Contains(t, string(checkRespBytes), `"code":"internal_error"`)
+
+	// 2. Streaming StreamedListObjects failure over HTTP must also log bounded, redacted diagnostics.
+	streamBody := fmt.Sprintf(
+		`{"authorization_model_id":%q,"type":"document","relation":"viewer","user":%q}`,
+		modelID, secretUser,
+	)
+	streamStatus, streamRespBytes := doPost(fmt.Sprintf("/stores/%s/streamed-list-objects", storeID), streamBody)
+	require.Equal(t, http.StatusInternalServerError, streamStatus, string(streamRespBytes))
+	require.Contains(t, string(streamRespBytes), `"code":"internal_error"`)
+
+	// 3. Streaming StreamedListObjects failure over native gRPC wire protocol with a generic datastore error.
+	ds.setReadErr(errors.New("raw backend failure: " + secretRawErr))
+	grpcStreamReq := &openfgav1.StreamedListObjectsRequest{
+		StoreId:              storeID,
+		AuthorizationModelId: modelID,
+		Type:                 "document",
+		Relation:             "viewer",
+		User:                 secretUser,
+	}
+	grpcStreamPayload, err := proto.Marshal(grpcStreamReq)
+	require.NoError(t, err)
+	var frame bytes.Buffer
+	frame.WriteByte(0)
+	var lenBuf [4]byte
+	binary.BigEndian.PutUint32(lenBuf[:], uint32(len(grpcStreamPayload)))
+	frame.Write(lenBuf[:])
+	frame.Write(grpcStreamPayload)
+
+	grpcReq, err := http.NewRequest(
+		http.MethodPost,
+		fmt.Sprintf("http://%s%s", grpcAddr, openfgav1.OpenFGAService_StreamedListObjects_FullMethodName),
+		&frame,
+	)
+	require.NoError(t, err)
+	grpcReq.Header.Set("Content-Type", "application/grpc")
+	grpcReq.Header.Set("Authorization", "Bearer "+secretBearerToken)
+	grpcResp, err := http.DefaultClient.Do(grpcReq)
+	require.NoError(t, err)
+	_, _ = io.ReadAll(grpcResp.Body)
+	require.NoError(t, grpcResp.Body.Close())
+	grpcStatus := grpcResp.Trailer.Get("Grpc-Status")
+	if grpcStatus == "" {
+		grpcStatus = grpcResp.Header.Get("Grpc-Status")
+	}
+	require.Equal(t, fmt.Sprintf("%d", openfgav1.InternalErrorCode_internal_error), grpcStatus)
+
+	entries := recLog.snapshot()
+	var checkDiag, httpStreamDiag, grpcStreamDiag *recordedLogEntry
+	for i := range entries {
+		entry := &entries[i]
+		for _, val := range entry.Fields {
+			str := fmt.Sprintf("%v", val)
+			require.NotContains(t, str, secretBearerToken, "logged bearer credential")
+			require.NotContains(t, str, secretUser, "logged tuple user")
+			require.NotContains(t, str, secretObject, "logged tuple object")
+			require.NotContains(t, str, secretRawErr, "logged raw error detail")
+		}
+		if entry.Level == "ERROR" && entry.Fields["grpc_method"] == "Check" {
+			checkDiag = entry
+		}
+		if entry.Level == "ERROR" && entry.Fields["grpc_method"] == "StreamedListObjects" {
+			if entry.Fields["error_code"] == "RDB-PROTOCOL-0101" {
+				httpStreamDiag = entry
+			} else if entry.Fields["error_code"] == "internal_error" {
+				grpcStreamDiag = entry
+			}
+		}
+	}
+	require.NotNil(t, checkDiag, "expected ERROR diagnostic log for unary Check internal failure; got entries=%+v", entries)
+	require.Equal(t, openfgaServiceName, checkDiag.Fields["grpc_service"])
+	require.Equal(t, "unary", checkDiag.Fields["grpc_type"])
+	require.Equal(t, storeID, checkDiag.Fields["store_id"])
+	require.NotEmpty(t, checkDiag.Fields["request_id"])
+	require.Equal(t, "RDB-PROTOCOL-0101", checkDiag.Fields["error_code"])
+	require.Equal(t, "protocol", checkDiag.Fields["error_category"])
+	require.Equal(t, "riffdb_openfga_read_tuple_exact", checkDiag.Fields["riffdb_operation"])
+	require.Equal(t, "not_retryable", checkDiag.Fields["retryability"])
+	require.Equal(t, "inspect_peer_and_bindings", checkDiag.Fields["recovery_action"])
+	require.Equal(t, "trace-0123456789abcdef", checkDiag.Fields["trace_id"])
+	require.Equal(t, "incident-fedcba9876543210", checkDiag.Fields["incident_id"])
+
+	require.NotNil(t, httpStreamDiag, "expected ERROR diagnostic log for HTTP StreamedListObjects internal failure; got entries=%+v", entries)
+	require.Equal(t, openfgaServiceName, httpStreamDiag.Fields["grpc_service"])
+	require.Equal(t, "server_stream", httpStreamDiag.Fields["grpc_type"])
+	require.Equal(t, storeID, httpStreamDiag.Fields["store_id"])
+	require.NotEmpty(t, httpStreamDiag.Fields["request_id"])
+	require.Equal(t, "RDB-PROTOCOL-0101", httpStreamDiag.Fields["error_code"])
+
+	require.NotNil(t, grpcStreamDiag, "expected ERROR diagnostic log for gRPC StreamedListObjects generic failure; got entries=%+v", entries)
+	require.Equal(t, openfgaServiceName, grpcStreamDiag.Fields["grpc_service"])
+	require.Equal(t, "server_stream", grpcStreamDiag.Fields["grpc_type"])
+	require.Equal(t, storeID, grpcStreamDiag.Fields["store_id"])
+	require.NotEmpty(t, grpcStreamDiag.Fields["request_id"])
+	require.Equal(t, "internal_error", grpcStreamDiag.Fields["error_code"])
+	require.Equal(t, "internal", grpcStreamDiag.Fields["error_category"])
+
+	cancel()
+	require.NoError(t, <-errCh)
 }

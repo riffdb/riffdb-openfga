@@ -208,6 +208,169 @@ func TestLoopbackConformanceServerEndToEnd(t *testing.T) {
 		require.Equal(t, http.StatusOK, dupStatuses[i], "worker %d body: %s", i, dupBodies[i])
 	}
 
+	// 3c. Concurrent mixed Check + Write/Delete workload across shared and separate
+	// client sessions must never return HTTP 500 / RDB-PROTOCOL-0101 and must
+	// always return the exact authorization outcome without client retries.
+	t.Run("ConcurrentMixedCheckAndWriteExactTuple", func(t *testing.T) {
+		const (
+			checkWorkers = 8
+			checkRounds  = 250 // 8 * 250 = 2,000 checks total
+		)
+		modelID := modelResp.GetAuthorizationModelId()
+		presentTuple := &openfgav1.WriteRequest{
+			StoreId:              storeID,
+			AuthorizationModelId: modelID,
+			Writes: &openfgav1.WriteRequestWrites{
+				TupleKeys: []*openfgav1.TupleKey{
+					{
+						User:     "user:always-allowed",
+						Relation: "viewer",
+						Object:   "document:mixed-load",
+					},
+				},
+			},
+		}
+		presentTupleJSON, marshalErr := protojson.Marshal(presentTuple)
+		require.NoError(t, marshalErr)
+		_ = doAuthenticatedJSONPost(
+			t,
+			fmt.Sprintf("http://%s/stores/%s/write", httpAddr, storeID),
+			presharedKey,
+			string(presentTupleJSON),
+			http.StatusOK,
+		)
+
+		writeToggleBody := `{"writes":{"tuple_keys":[{"user":"user:toggled","relation":"viewer","object":"document:mixed-load"}],"on_duplicate":"ignore"}}`
+		deleteToggleBody := `{"deletes":{"tuple_keys":[{"user":"user:toggled","relation":"viewer","object":"document:mixed-load"}],"on_missing":"ignore"}}`
+		checkPresentBody := fmt.Sprintf(
+			`{"authorization_model_id":%q,"tuple_key":{"user":"user:always-allowed","relation":"viewer","object":"document:mixed-load"}}`,
+			modelID,
+		)
+		checkAbsentBody := fmt.Sprintf(
+			`{"authorization_model_id":%q,"tuple_key":{"user":"user:never-allowed","relation":"viewer","object":"document:mixed-load"}}`,
+			modelID,
+		)
+		checkToggledBody := fmt.Sprintf(
+			`{"authorization_model_id":%q,"tuple_key":{"user":"user:toggled","relation":"viewer","object":"document:mixed-load"}}`,
+			modelID,
+		)
+
+		stopWriter := make(chan struct{})
+		var writerWG sync.WaitGroup
+		var writerErr error
+		writerWG.Add(1)
+		go func() {
+			defer writerWG.Done()
+			step := 0
+			for {
+				select {
+				case <-stopWriter:
+					return
+				default:
+				}
+				body := writeToggleBody
+				if step%2 == 1 {
+					body = deleteToggleBody
+				}
+				step++
+				req, reqErr := http.NewRequest(
+					http.MethodPost,
+					fmt.Sprintf("http://%s/stores/%s/write", httpAddr, storeID),
+					bytes.NewBufferString(body),
+				)
+				if reqErr != nil {
+					writerErr = reqErr
+					return
+				}
+				req.Header.Set("Content-Type", "application/json")
+				req.Header.Set("Authorization", "Bearer "+presharedKey)
+				resp, respErr := http.DefaultClient.Do(req)
+				if respErr != nil {
+					writerErr = respErr
+					return
+				}
+				respBody, _ := io.ReadAll(resp.Body)
+				_ = resp.Body.Close()
+				if resp.StatusCode != http.StatusOK {
+					writerErr = fmt.Errorf("writer status %d: %s", resp.StatusCode, string(respBody))
+					return
+				}
+			}
+		}()
+
+		startChecks := make(chan struct{})
+		var checkWG sync.WaitGroup
+		checkErrs := make(chan error, checkWorkers)
+		for worker := range checkWorkers {
+			checkWG.Add(1)
+			go func(workerID int) {
+				defer checkWG.Done()
+				<-startChecks
+				for round := range checkRounds {
+					var (
+						body         string
+						expectFixed  bool
+						expectResult bool
+					)
+					switch (workerID + round) % 3 {
+					case 0:
+						body = checkPresentBody
+						expectFixed = true
+						expectResult = true
+					case 1:
+						body = checkAbsentBody
+						expectFixed = true
+						expectResult = false
+					default:
+						body = checkToggledBody
+						expectFixed = false
+					}
+					req, reqErr := http.NewRequest(
+						http.MethodPost,
+						fmt.Sprintf("http://%s/stores/%s/check", httpAddr, storeID),
+						bytes.NewBufferString(body),
+					)
+					if reqErr != nil {
+						checkErrs <- reqErr
+						return
+					}
+					req.Header.Set("Content-Type", "application/json")
+					req.Header.Set("Authorization", "Bearer "+presharedKey)
+					resp, respErr := http.DefaultClient.Do(req)
+					if respErr != nil {
+						checkErrs <- respErr
+						return
+					}
+					respBody, _ := io.ReadAll(resp.Body)
+					_ = resp.Body.Close()
+					if resp.StatusCode != http.StatusOK {
+						checkErrs <- fmt.Errorf("worker %d round %d check status %d: %s", workerID, round, resp.StatusCode, string(respBody))
+						return
+					}
+					var parsed openfgav1.CheckResponse
+					if unmarshalErr := protojson.Unmarshal(respBody, &parsed); unmarshalErr != nil {
+						checkErrs <- fmt.Errorf("worker %d round %d unmarshal check response: %w (%s)", workerID, round, unmarshalErr, string(respBody))
+						return
+					}
+					if expectFixed && parsed.GetAllowed() != expectResult {
+						checkErrs <- fmt.Errorf("worker %d round %d allowed=%v want %v", workerID, round, parsed.GetAllowed(), expectResult)
+						return
+					}
+				}
+			}(worker)
+		}
+		close(startChecks)
+		checkWG.Wait()
+		close(stopWriter)
+		writerWG.Wait()
+		close(checkErrs)
+
+		require.NoError(t, writerErr)
+		for checkErr := range checkErrs {
+			require.NoError(t, checkErr)
+		}
+	})
+
 	// Invoke Check over the gRPC wire protocol on grpcAddr.
 	checkReq := &openfgav1.CheckRequest{
 		StoreId:              storeID,

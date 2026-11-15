@@ -32,6 +32,8 @@ import (
 	"go.uber.org/zap"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
+
+	riffdb "riffdb.dev/application"
 )
 
 const (
@@ -90,6 +92,7 @@ func invokeUnary[Req any, Resp any](
 	}
 
 	reqID := requestid.InitRequestID(ctx)
+	storeID := ""
 	tags := grpc_ctxtags.NewTags()
 	tags.Set("request_id", reqID)
 	ctx = grpc_ctxtags.SetInContext(ctx, tags)
@@ -100,6 +103,7 @@ func invokeUnary[Req any, Resp any](
 
 	if sr, ok := any(req).(storeIDRequest); ok {
 		if sid := sr.GetStoreId(); sid != "" {
+			storeID = sid
 			tags.Set("store_id", sid)
 			trace.SpanFromContext(ctx).SetAttributes(attribute.String("store_id", sid))
 			if s.transport != nil {
@@ -113,11 +117,15 @@ func invokeUnary[Req any, Resp any](
 			s.logger.ErrorWithContext(
 				ctx,
 				"panic recovered",
-				zap.Any("error", r),
 				zap.String("grpc_service", serviceName),
 				zap.String("grpc_method", methodName),
+				zap.String("grpc_type", "unary"),
+				zap.String("request_id", reqID),
+				zap.String("store_id", storeID),
+				zap.String("error_code", "panic"),
+				zap.String("error_category", "internal"),
 			)
-			err = servererrors.NewInternalError("", fmt.Errorf("panic: %v", r))
+			err = servererrors.NewInternalError("", errors.New("internal server error"))
 		}
 		sent := 0
 		if err == nil {
@@ -138,7 +146,7 @@ func invokeUnary[Req any, Resp any](
 		if authErr != nil {
 			return resp, toEncodedError(authErr)
 		}
-		ctx = authclaims.ContextWithAuthClaims(ctx, claims)
+		ctx = authclaims.ContextWithAuthClaims(withoutAuthorizationHeader(ctx), claims)
 	}
 
 	if vr, ok := any(req).(validatableRequest); ok {
@@ -149,7 +157,9 @@ func invokeUnary[Req any, Resp any](
 
 	resp, err = fn(ctx, req)
 	if err != nil {
-		return resp, toEncodedError(err)
+		enc := toEncodedError(err)
+		s.logInternalHandlerError(ctx, "unary", serviceName, methodName, reqID, storeID, err, enc)
+		return resp, enc
 	}
 	return resp, nil
 }
@@ -263,10 +273,11 @@ func (s *interceptedServer) StreamedListObjects(
 	}
 
 	reqID := requestid.InitRequestID(ctx)
+	storeID := req.GetStoreId()
 	tags := grpc_ctxtags.NewTags()
 	tags.Set("request_id", reqID)
-	if sid := req.GetStoreId(); sid != "" {
-		tags.Set("store_id", sid)
+	if storeID != "" {
+		tags.Set("store_id", storeID)
 	}
 	ctx = grpc_ctxtags.SetInContext(ctx, tags)
 
@@ -278,8 +289,18 @@ func (s *interceptedServer) StreamedListObjects(
 
 	defer func() {
 		if r := recover(); r != nil {
-			s.logger.ErrorWithContext(ctx, "panic recovered in StreamedListObjects", zap.Any("error", r))
-			err = servererrors.NewInternalError("", fmt.Errorf("panic: %v", r))
+			s.logger.ErrorWithContext(
+				ctx,
+				"panic recovered in StreamedListObjects",
+				zap.String("grpc_service", openfgaServiceName),
+				zap.String("grpc_method", "StreamedListObjects"),
+				zap.String("grpc_type", "server_stream"),
+				zap.String("request_id", reqID),
+				zap.String("store_id", storeID),
+				zap.String("error_code", "panic"),
+				zap.String("error_category", "internal"),
+			)
+			err = servererrors.NewInternalError("", errors.New("internal server error"))
 		}
 		codeLabel := grpcCodeLabel(err)
 		s.metrics.observeRPC("server_stream", openfgaServiceName, "StreamedListObjects", codeLabel, time.Since(start), wrapped.count)
@@ -297,7 +318,8 @@ func (s *interceptedServer) StreamedListObjects(
 		if authErr != nil {
 			return toEncodedError(authErr)
 		}
-		wrapped.ctx = authclaims.ContextWithAuthClaims(ctx, claims)
+		ctx = authclaims.ContextWithAuthClaims(withoutAuthorizationHeader(ctx), claims)
+		wrapped.ctx = ctx
 	}
 
 	if vErr := req.Validate(); vErr != nil {
@@ -305,7 +327,9 @@ func (s *interceptedServer) StreamedListObjects(
 	}
 
 	if err := s.inner.StreamedListObjects(req, wrapped); err != nil {
-		return toEncodedError(err)
+		enc := toEncodedError(err)
+		s.logInternalHandlerError(ctx, "server_stream", openfgaServiceName, "StreamedListObjects", reqID, storeID, err, enc)
+		return enc
 	}
 	return nil
 }
@@ -332,6 +356,114 @@ func (s *interceptedServer) ActionSearch(ctx context.Context, req *authzenv1.Act
 
 func (s *interceptedServer) GetConfiguration(ctx context.Context, req *authzenv1.GetConfigurationRequest) (*authzenv1.GetConfigurationResponse, error) {
 	return invokeUnary(s, ctx, authzenServiceName, "GetConfiguration", req, s.inner.GetConfiguration)
+}
+
+const maxDiagnosticIdentifierLength = 128
+
+func boundedDiagnosticToken(value string) string {
+	trimmed := strings.TrimSpace(value)
+	if len(trimmed) > maxDiagnosticIdentifierLength {
+		trimmed = trimmed[:maxDiagnosticIdentifierLength]
+	}
+	for index := 0; index < len(trimmed); index++ {
+		ch := trimmed[index]
+		if ch < 0x20 || ch == 0x7f {
+			return ""
+		}
+	}
+	return trimmed
+}
+
+func isInternalEncodedError(enc *servererrors.EncodedError) bool {
+	if enc == nil {
+		return false
+	}
+	code := enc.CodeValue()
+	switch code {
+	case 13, 14, 15, // standard gRPC Internal, Unavailable, DataLoss
+		int32(openfgav1.InternalErrorCode_internal_error),
+		int32(openfgav1.InternalErrorCode_deadline_exceeded),
+		int32(openfgav1.InternalErrorCode_resource_exhausted),
+		int32(openfgav1.InternalErrorCode_unavailable),
+		int32(openfgav1.InternalErrorCode_data_loss):
+		return true
+	default:
+		return false
+	}
+}
+
+func extractApplicationErrorDetails(err error) (*riffdb.ErrorDetails, bool) {
+	var appErr *riffdb.ApplicationError
+	if errors.As(err, &appErr) && appErr != nil {
+		details := appErr.Details
+		return &details, true
+	}
+	return nil, false
+}
+
+func (s *interceptedServer) logInternalHandlerError(
+	ctx context.Context,
+	grpcType string,
+	serviceName string,
+	methodName string,
+	reqID string,
+	storeID string,
+	rawErr error,
+	enc *servererrors.EncodedError,
+) {
+	if s.logger == nil || rawErr == nil {
+		return
+	}
+	details, hasAppDetails := extractApplicationErrorDetails(rawErr)
+	if !hasAppDetails && !isInternalEncodedError(enc) {
+		return
+	}
+
+	fields := make([]zap.Field, 0, 12)
+	fields = append(fields,
+		zap.String("grpc_service", boundedDiagnosticToken(serviceName)),
+		zap.String("grpc_method", boundedDiagnosticToken(methodName)),
+		zap.String("grpc_type", boundedDiagnosticToken(grpcType)),
+		zap.String("request_id", boundedDiagnosticToken(reqID)),
+	)
+	if sid := boundedDiagnosticToken(storeID); sid != "" {
+		fields = append(fields, zap.String("store_id", sid))
+	}
+	if enc != nil {
+		fields = append(fields, zap.String("openfga_error_code", boundedDiagnosticToken(enc.Code())))
+	}
+	if hasAppDetails {
+		fields = append(fields,
+			zap.String("error_code", boundedDiagnosticToken(string(details.Code))),
+			zap.String("error_category", boundedDiagnosticToken(details.Category)),
+		)
+		if op := boundedDiagnosticToken(details.Operation); op != "" {
+			fields = append(fields, zap.String("riffdb_operation", op))
+		}
+		if retry := boundedDiagnosticToken(string(details.Retryability)); retry != "" {
+			fields = append(fields, zap.String("retryability", retry))
+		}
+		if action := boundedDiagnosticToken(string(details.RecoveryAction)); action != "" {
+			fields = append(fields, zap.String("recovery_action", action))
+		}
+		if traceID := boundedDiagnosticToken(details.TraceID); traceID != "" {
+			fields = append(fields, zap.String("trace_id", traceID))
+		}
+		if incidentID := boundedDiagnosticToken(details.IncidentID); incidentID != "" {
+			fields = append(fields, zap.String("incident_id", incidentID))
+		}
+	} else {
+		codeLabel := "internal_error"
+		if enc != nil && enc.Code() != "" {
+			codeLabel = enc.Code()
+		}
+		fields = append(fields,
+			zap.String("error_code", boundedDiagnosticToken(codeLabel)),
+			zap.String("error_category", "internal"),
+		)
+	}
+
+	s.logger.ErrorWithContext(ctx, "grpc handler internal error", fields...)
 }
 
 func grpcCodeLabel(err error) string {

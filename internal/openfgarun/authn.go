@@ -27,16 +27,38 @@ import (
 
 type authHeaderContextKey struct{}
 
+// redactedAuthHeader wraps a raw Authorization header value so that formatting
+// a context.Context with %v / %+v (for example inside third-party transport or
+// gateway libraries) never prints the bearer credential.
+type redactedAuthHeader struct {
+	raw string
+}
+
+func (redactedAuthHeader) String() string {
+	return "[REDACTED]"
+}
+
+func (redactedAuthHeader) GoString() string {
+	return "[REDACTED]"
+}
+
 // WithAuthorizationHeader attaches a raw Authorization header value (e.g.,
 // "Bearer <token>") to ctx so authenticators can inspect it without requiring
 // transport-specific metadata packages.
 func WithAuthorizationHeader(ctx context.Context, headerValue string) context.Context {
-	return context.WithValue(ctx, authHeaderContextKey{}, headerValue)
+	return context.WithValue(ctx, authHeaderContextKey{}, redactedAuthHeader{raw: headerValue})
+}
+
+func withoutAuthorizationHeader(ctx context.Context) context.Context {
+	if _, ok := ctx.Value(authHeaderContextKey{}).(redactedAuthHeader); !ok {
+		return ctx
+	}
+	return context.WithValue(ctx, authHeaderContextKey{}, nil)
 }
 
 func bearerTokenFromContext(ctx context.Context) (string, error) {
-	if raw, ok := ctx.Value(authHeaderContextKey{}).(string); ok && raw != "" {
-		scheme, token, found := strings.Cut(strings.TrimSpace(raw), " ")
+	if holder, ok := ctx.Value(authHeaderContextKey{}).(redactedAuthHeader); ok && holder.raw != "" {
+		scheme, token, found := strings.Cut(strings.TrimSpace(holder.raw), " ")
 		if found && strings.EqualFold(scheme, "Bearer") && strings.TrimSpace(token) != "" {
 			return strings.TrimSpace(token), nil
 		}

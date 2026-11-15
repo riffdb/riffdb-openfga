@@ -68,7 +68,11 @@ func mapError(ctx context.Context, err error) error {
 		switch applicationErr.Details.Category {
 		case "conflict":
 			return storage.ErrTransactionalWriteFailed
-		case "unavailable", "overloaded":
+		case "cancelled":
+			return context.Canceled
+		case "deadline_exceeded":
+			return context.DeadlineExceeded
+		case "unavailable", "overloaded", "protocol", "internal":
 			return err
 		}
 	}

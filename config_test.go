@@ -1,8 +1,11 @@
 package riffdbopenfga
 
 import (
+	"context"
+	"errors"
 	"testing"
 
+	"github.com/openfga/openfga/pkg/storage"
 	riffdb "riffdb.dev/application"
 )
 
@@ -56,5 +59,57 @@ func TestDefaultIdentityAndConnectConfig(t *testing.T) {
 	}
 	if cfg.SocketPath != "/tmp/env.sock" || cfg.Database != "custom-db" {
 		t.Fatalf("unexpected ConnectConfigFromEnv: %+v", cfg)
+	}
+}
+
+func TestMapErrorPreservesProtocolErrorsAndMapsCategoriesSafely(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+	protocolErr := &riffdb.ApplicationError{
+		Details: riffdb.ErrorDetails{
+			Code:         "RDB-PROTOCOL-0101",
+			Category:     "protocol",
+			Message:      "the RiffDB peer returned an invalid application response",
+			Operation:    "riffdb_openfga_read_tuple_exact",
+			Retryability: "not_retryable",
+		},
+	}
+	mappedProtocol := mapError(ctx, protocolErr)
+	if !errors.Is(mappedProtocol, protocolErr) {
+		t.Fatalf("mapError converted protocol error to %v, want original protocolErr", mappedProtocol)
+	}
+	if errors.Is(mappedProtocol, storage.ErrNotFound) {
+		t.Fatal("mapError must never convert protocol error into storage.ErrNotFound")
+	}
+
+	conflictErr := &riffdb.ApplicationError{
+		Details: riffdb.ErrorDetails{
+			Code:     "RDB-CONFLICT-0100",
+			Category: "conflict",
+		},
+	}
+	if !errors.Is(mapError(ctx, conflictErr), storage.ErrTransactionalWriteFailed) {
+		t.Fatalf("mapError(conflict) = %v, want ErrTransactionalWriteFailed", mapError(ctx, conflictErr))
+	}
+
+	cancelledErr := &riffdb.ApplicationError{
+		Details: riffdb.ErrorDetails{
+			Code:     "RDB-CANCELLED-0100",
+			Category: "cancelled",
+		},
+	}
+	if !errors.Is(mapError(ctx, cancelledErr), context.Canceled) {
+		t.Fatalf("mapError(cancelled) = %v, want context.Canceled", mapError(ctx, cancelledErr))
+	}
+
+	deadlineErr := &riffdb.ApplicationError{
+		Details: riffdb.ErrorDetails{
+			Code:     "RDB-DEADLINE-0100",
+			Category: "deadline_exceeded",
+		},
+	}
+	if !errors.Is(mapError(ctx, deadlineErr), context.DeadlineExceeded) {
+		t.Fatalf("mapError(deadline_exceeded) = %v, want context.DeadlineExceeded", mapError(ctx, deadlineErr))
 	}
 }
