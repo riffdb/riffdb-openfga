@@ -56,11 +56,25 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           make bootstrap
+          pinned_version="$(sed -n 's/.*OpenFGAVersion = "\([^"]*\)".*/\1/p' config.go)"
           target_version="${{ inputs.openfga_version }}"
           if [[ -z "$target_version" ]]; then
             target_version="$(gh api repos/openfga/openfga/releases/latest --jq '.tag_name')"
           fi
+          echo "Pinned OpenFGA version: ${pinned_version}"
           echo "Testing against github.com/openfga/openfga@${target_version}"
+          if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+            {
+              echo "### OpenFGA Upstream Compatibility Check"
+              echo "- **Pinned version**: \`${pinned_version}\`"
+              echo "- **Tested upstream release**: \`${target_version}\`"
+              if [[ "$pinned_version" == "$target_version" ]]; then
+                echo "- **Pin status**: UP TO DATE"
+              else
+                echo "- **Pin status**: UPDATE AVAILABLE (\`${pinned_version}\` -> \`${target_version}\`) — follow the upgrade checklist in \`README.md\`."
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
           GONOSUMDB="riffdb.dev/*" GOPROXY="file://$(pwd)/.cache/go-proxy,https://proxy.golang.org,direct" \
             go get "github.com/openfga/openfga@${target_version}"
           GONOSUMDB="riffdb.dev/*" GOPROXY="file://$(pwd)/.cache/go-proxy,https://proxy.golang.org,direct" \

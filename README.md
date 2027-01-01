@@ -126,9 +126,39 @@ This adapter owns its RiffDB and upstream OpenFGA compatibility checks:
   Scheduled checks use RiffDB `main`; manual dispatch accepts a full commit or
   `main`.
 - **OpenFGA compatibility (`.github/workflows/openfga-compatibility.yml`)**:
-  Weekly scheduled checks and manual dispatch resolve the latest upstream
-  `openfga/openfga` release tag and verify that the datastore surface, CLI
-  runner, and unit suite compile and pass against it.
+  Weekly scheduled checks (Mondays 09:00 UTC) and manual dispatch resolve the
+  latest upstream `openfga/openfga` release tag, report whether the repository
+  pin in `config.go` is current or behind, and verify that the datastore
+  surface, CLI runner (`openfga-riffdb`), unit suite, and authority checks
+  compile and pass against that upstream tag.
+
+### Upstream OpenFGA pin review & regular update process
+
+- **Current pin status**: `v1.23.1` (`github.com/openfga/openfga v1.23.1` in
+  `go.mod` and `OpenFGAVersion` in `config.go`), reviewed against upstream
+  `openfga/openfga` releases (`v1.23.1` is the latest published release as of
+  2027-01-01).
+- **Cadence**: Review the weekly Monday `openfga-compatibility.yml` workflow
+  summary (and trigger `workflow_dispatch` immediately for OpenFGA security
+  advisories or minor releases).
+- **Upgrade checklist** when a newer upstream OpenFGA release `<new-tag>` is
+  published:
+  1. Review upstream `openfga/openfga` release notes and diff changes to
+     `pkg/storage.OpenFGADatastore`, `cmd/run` flags/env configuration, and
+     `github.com/openfga/api/proto` or `github.com/openfga/language`.
+  2. Trigger `.github/workflows/openfga-compatibility.yml` with
+     `openfga_version=<new-tag>` (or run the same `go get` + `make build vet
+     test authority` locally) to detect interface or flag drift early.
+  3. Update the pin across `go.mod`, `go.sum`, `OpenFGAVersion` in `config.go`,
+     `Version` in `internal/openfgarun/server.go`, and the compatibility target
+     in `README.md`.
+  4. Adapt any new `OpenFGADatastore` methods, error mappings, or `openfga run`
+     flags—preserving the compiled-command / named-query boundary (never adding
+     SQL or dynamic queries).
+  5. Verify locally with `make check && make conformance` so the full upstream
+     `storage/test.RunAllTests` suite and `openfga-riffdb` loopback integration
+     pass against a live RiffDB instance.
+  6. Cut a new `riffdb-openfga` release noting the updated OpenFGA pin.
 
 To upgrade RiffDB, update the pin, migrate sources as needed, review the result
 of `riffdb application lock --write`, and verify with `riffdb application check`.
