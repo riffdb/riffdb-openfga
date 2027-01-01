@@ -30,6 +30,7 @@ import (
 	"github.com/spf13/viper"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
+	"go.uber.org/zap/zapcore"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 
@@ -430,6 +431,9 @@ func (l *recordingLogger) PanicWithContext(_ context.Context, msg string, fields
 func (l *recordingLogger) FatalWithContext(_ context.Context, msg string, fields ...zap.Field) {
 	l.record("FATAL", msg, fields...)
 }
+func (l *recordingLogger) Level() zapcore.Level {
+	return zapcore.DebugLevel
+}
 func (l *recordingLogger) With(fields ...zap.Field) logger.Logger {
 	return l
 }
@@ -551,7 +555,7 @@ func TestRunnerInternalErrorDiagnosticsAreBoundedAndRedacted(t *testing.T) {
 			Code:           "RDB-PROTOCOL-0101",
 			Category:       "protocol",
 			Message:        "the RiffDB peer returned an invalid application response: " + secretRawErr,
-			Operation:      "riffdb_openfga_read_tuple_exact",
+			Operation:      "openfga_read_tuple_exact",
 			Retryability:   "not_retryable",
 			RecoveryAction: "inspect_peer_and_bindings",
 			TraceID:        "trace-0123456789abcdef",
@@ -643,7 +647,7 @@ func TestRunnerInternalErrorDiagnosticsAreBoundedAndRedacted(t *testing.T) {
 	require.NotEmpty(t, checkDiag.Fields["request_id"])
 	require.Equal(t, "RDB-PROTOCOL-0101", checkDiag.Fields["error_code"])
 	require.Equal(t, "protocol", checkDiag.Fields["error_category"])
-	require.Equal(t, "riffdb_openfga_read_tuple_exact", checkDiag.Fields["riffdb_operation"])
+	require.Equal(t, "openfga_read_tuple_exact", checkDiag.Fields["riffdb_operation"])
 	require.Equal(t, "not_retryable", checkDiag.Fields["retryability"])
 	require.Equal(t, "inspect_peer_and_bindings", checkDiag.Fields["recovery_action"])
 	require.Equal(t, "trace-0123456789abcdef", checkDiag.Fields["trace_id"])

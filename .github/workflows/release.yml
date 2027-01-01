@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag to verify (for example v0.3.5)'
+        description: 'Release tag to verify (for example v0.4.0)'
         required: false
-        default: 'v0.3.5'
+        default: 'v0.4.0'
 
 permissions:
   contents: read
@@ -40,7 +40,7 @@ jobs:
           if [[ "${{ github.event_name }}" == "push" ]]; then
             release_tag="${GITHUB_REF_NAME}"
           else
-            release_tag="${{ inputs.release_tag || 'v0.3.5' }}"
+            release_tag="${{ inputs.release_tag || 'v0.4.0' }}"
           fi
           [[ "$release_tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]
           version="${BASH_REMATCH[1]}"
@@ -140,7 +140,7 @@ jobs:
           tag="${{ needs.verify-and-package.outputs.release_tag }}"
           version="${{ needs.verify-and-package.outputs.version }}"
           riffdb_tag="${{ needs.verify-and-package.outputs.riffdb_tag }}"
-          notes="Compiled RiffDB datastore adapter and standalone server (openfga-riffdb) for OpenFGA v1.18.3, release ${tag} (pinned to RiffDB \`${{ needs.verify-and-package.outputs.revision }}\` and \`riffdb.dev/application@${riffdb_tag}\`)."
+          notes="Compiled RiffDB datastore adapter and standalone server (openfga-riffdb) for OpenFGA v1.23.1, release ${tag} (pinned to RiffDB \`${{ needs.verify-and-package.outputs.revision }}\` and \`riffdb.dev/application@${riffdb_tag}\`)."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" release-out/* --clobber
           else

@@ -8,7 +8,7 @@ OpenFGA-specific behavior belongs in this repository, never in RiffDB.
 
 ## Authoritative inputs
 
-- OpenFGA `v1.18.3` and its exported `pkg/storage/test.RunAllTests` suite.
+- OpenFGA `v1.23.1` and its exported `pkg/storage/test.RunAllTests` suite.
 - This repository's `DESIGN.md` and `PLAN.md`.
 - The accepted RiffDB specification and ADRs at the RiffDB revision recorded in
   `go.mod` and the generated application lock.

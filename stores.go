@@ -109,17 +109,6 @@ func (datastore *Datastore) ListStores(ctx context.Context, options storage.List
 		createdAt, updatedAt riffdb.Instant
 	}
 	rows := make([]storeRow, 0, pageSize)
-	appendRows := func(values []struct {
-		StoreId   string
-		Name      string
-		CreatedAt riffdb.Instant
-		UpdatedAt riffdb.Instant
-		Revision  uint64
-	}) {
-		for _, value := range values {
-			rows = append(rows, storeRow{id: value.StoreId, name: value.Name, createdAt: value.CreatedAt, updatedAt: value.UpdatedAt})
-		}
-	}
 	for len(rows) < pageSize {
 		var after *string
 		if afterValue != "" {
@@ -143,7 +132,9 @@ func (datastore *Datastore) ListStores(ctx context.Context, options storage.List
 			if !ok {
 				return nil, "", errors.New("riffdb-openfga: unknown ListStores outcome")
 			}
-			appendRows(found.Stores)
+			for _, value := range found.Stores {
+				rows = append(rows, storeRow{id: value.StoreId, name: value.Name, createdAt: value.CreatedAt, updatedAt: value.UpdatedAt})
+			}
 			afterValue = result.NextCursor
 		case len(options.IDs) > 0:
 			result, err := datastore.client.ListStoresByIds(ctx, generated.ListStoresByIdsParams{RegistryId: registryID, Ids: options.IDs, Limit: &limit, After: after}, generated.QueryOptions{})
@@ -154,7 +145,9 @@ func (datastore *Datastore) ListStores(ctx context.Context, options storage.List
 			if !ok {
 				return nil, "", errors.New("riffdb-openfga: unknown ListStores outcome")
 			}
-			appendRows(found.Stores)
+			for _, value := range found.Stores {
+				rows = append(rows, storeRow{id: value.StoreId, name: value.Name, createdAt: value.CreatedAt, updatedAt: value.UpdatedAt})
+			}
 			afterValue = result.NextCursor
 		case options.Name != "":
 			result, err := datastore.client.ListStoresByName(ctx, generated.ListStoresByNameParams{RegistryId: registryID, Name: options.Name, Limit: &limit, After: after}, generated.QueryOptions{})
@@ -165,7 +158,9 @@ func (datastore *Datastore) ListStores(ctx context.Context, options storage.List
 			if !ok {
 				return nil, "", errors.New("riffdb-openfga: unknown ListStores outcome")
 			}
-			appendRows(found.Stores)
+			for _, value := range found.Stores {
+				rows = append(rows, storeRow{id: value.StoreId, name: value.Name, createdAt: value.CreatedAt, updatedAt: value.UpdatedAt})
+			}
 			afterValue = result.NextCursor
 		default:
 			result, err := datastore.client.ListStoresAll(ctx, generated.ListStoresAllParams{RegistryId: registryID, Limit: &limit, After: after}, generated.QueryOptions{})
@@ -176,7 +171,9 @@ func (datastore *Datastore) ListStores(ctx context.Context, options storage.List
 			if !ok {
 				return nil, "", errors.New("riffdb-openfga: unknown ListStores outcome")
 			}
-			appendRows(found.Stores)
+			for _, value := range found.Stores {
+				rows = append(rows, storeRow{id: value.StoreId, name: value.Name, createdAt: value.CreatedAt, updatedAt: value.UpdatedAt})
+			}
 			afterValue = result.NextCursor
 		}
 		if len(rows) == previousLength || afterValue == "" {

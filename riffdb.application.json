@@ -16,7 +16,7 @@
   "migrations": [],
   "query_modules": [
     {
-      "name": "riffdb_openfga",
+      "name": "openfga",
       "version": 1,
       "queries": [
         {

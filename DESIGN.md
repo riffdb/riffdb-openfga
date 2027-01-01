@@ -2,7 +2,7 @@
 
 ## Compatibility target
 
-This repository pins OpenFGA `v1.18.3`. The adapter satisfies all 21 methods in
+This repository pins OpenFGA `v1.23.1`. The adapter satisfies all 22 methods in
 `storage.OpenFGADatastore`. The official exported
 `pkg/storage/test.RunAllTests` suite runs against the real RiffDB Go transport
 through `make conformance`.

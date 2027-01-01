@@ -5,7 +5,9 @@ import (
 	"errors"
 	"sync"
 
+	openfgav1 "github.com/openfga/api/proto/openfga/v1"
 	"github.com/openfga/openfga/pkg/storage"
+	"github.com/openfga/openfga/pkg/storage/adapter"
 	generated "github.com/riffdb/riffdb-openfga/generated/go"
 	riffdb "riffdb.dev/application"
 )
@@ -23,6 +25,10 @@ type Datastore struct {
 }
 
 var _ storage.OpenFGADatastore = (*Datastore)(nil)
+
+// Querier returns nil because the RiffDB datastore executes compiled named
+// RiffQL queries rather than OpenFGA's dynamic typed-AST query surface.
+func (*Datastore) Querier(_ openfgav1.ConsistencyPreference) adapter.Querier { return nil }
 
 // MaxTuplesPerWrite returns the maximum combined delete/write count accepted
 // by one atomic tuple command.

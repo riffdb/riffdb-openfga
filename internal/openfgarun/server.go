@@ -63,7 +63,7 @@ const (
 
 var (
 	// Version is the pinned OpenFGA version, overridable via -ldflags.
-	Version = "v1.18.3"
+	Version = "v1.23.1"
 	// Commit is the build commit SHA, overridable via -ldflags.
 	Commit = "unknown"
 	// Date is the build timestamp, overridable via -ldflags.

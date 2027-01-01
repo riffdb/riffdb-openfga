@@ -71,7 +71,7 @@ func TestMapErrorPreservesProtocolErrorsAndMapsCategoriesSafely(t *testing.T) {
 			Code:         "RDB-PROTOCOL-0101",
 			Category:     "protocol",
 			Message:      "the RiffDB peer returned an invalid application response",
-			Operation:    "riffdb_openfga_read_tuple_exact",
+			Operation:    "openfga_read_tuple_exact",
 			Retryability: "not_retryable",
 		},
 	}

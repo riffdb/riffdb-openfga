@@ -1,5 +1,5 @@
 {
-  "application_manifest_hash": "df93e7643384c2aeb081dd48ef364e707fa481fb02dd77390e731ce7ae3fe5b2",
+  "application_manifest_hash": "bda136b5720106de8bd3e707d0d68bb185c8881bc9f16107db5cc052202bb9e5",
   "commands": [
     {
       "annotations": {
@@ -10,6 +10,7 @@
       },
       "contract_bundle_hash": "b92b7c4fa3fbc9b598d91e58a472a896ea83367dd5354768052546ae2c71ec8c",
       "description": "Execute the exact ApplyTupleMutations compiled command from contract RiffDBOpenFGA.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -498,7 +499,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbopenfga_applytuplemutations"
       },
-      "name": "riffdb_openfga_apply_tuple_mutations",
+      "name": "openfga_apply_tuple_mutations",
       "operation_name": "ApplyTupleMutations",
       "plan_hash": "0ef1301bb5660a7ea74bdaaa83df2a049bfc44698c9c6a552ec5e50ddb169ab7",
       "result_schema": {
@@ -577,6 +578,7 @@
       },
       "contract_bundle_hash": "b92b7c4fa3fbc9b598d91e58a472a896ea83367dd5354768052546ae2c71ec8c",
       "description": "Execute the exact CreateAssertionSet compiled command from contract RiffDBOpenFGA.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -857,7 +859,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbopenfga_createassertionset"
       },
-      "name": "riffdb_openfga_create_assertion_set",
+      "name": "openfga_create_assertion_set",
       "operation_name": "CreateAssertionSet",
       "plan_hash": "f47815747c2e810b6a4bf64422a5166f16baf691194262eb45dd2c0037250440",
       "result_schema": {
@@ -903,6 +905,7 @@
       },
       "contract_bundle_hash": "b92b7c4fa3fbc9b598d91e58a472a896ea83367dd5354768052546ae2c71ec8c",
       "description": "Execute the exact CreateStore compiled command from contract RiffDBOpenFGA.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -1281,7 +1284,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbopenfga_createstore"
       },
-      "name": "riffdb_openfga_create_store",
+      "name": "openfga_create_store",
       "operation_name": "CreateStore",
       "plan_hash": "a3bbabe086dde89da91b6eda0e4e2819e03ee9a876c6ee6c50bf8587841a803c",
       "result_schema": {
@@ -1371,6 +1374,7 @@
       },
       "contract_bundle_hash": "b92b7c4fa3fbc9b598d91e58a472a896ea83367dd5354768052546ae2c71ec8c",
       "description": "Execute the exact DeleteStore compiled command from contract RiffDBOpenFGA.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -1662,7 +1666,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbopenfga_deletestore"
       },
-      "name": "riffdb_openfga_delete_store",
+      "name": "openfga_delete_store",
       "operation_name": "DeleteStore",
       "plan_hash": "b19f53ec4ca1fc856d7ea916a0803c0cc7ade0a10ab5a64351685aa913b6531f",
       "result_schema": {
@@ -1721,6 +1725,7 @@
       },
       "contract_bundle_hash": "b92b7c4fa3fbc9b598d91e58a472a896ea83367dd5354768052546ae2c71ec8c",
       "description": "Execute the exact UpdateAssertionSet compiled command from contract RiffDBOpenFGA.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -2023,7 +2028,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbopenfga_updateassertionset"
       },
-      "name": "riffdb_openfga_update_assertion_set",
+      "name": "openfga_update_assertion_set",
       "operation_name": "UpdateAssertionSet",
       "plan_hash": "2f47bcc41e05d94e2c6770edfc16c5befffb23294eaceece2d72ddb741f5139b",
       "result_schema": {
@@ -2082,6 +2087,7 @@
       },
       "contract_bundle_hash": "b92b7c4fa3fbc9b598d91e58a472a896ea83367dd5354768052546ae2c71ec8c",
       "description": "Execute the exact WriteAuthorizationModel compiled command from contract RiffDBOpenFGA.",
+      "idempotency_input": "request_id",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -2371,7 +2377,7 @@
         },
         "tool_name": "riffdb_cmd_riffdbopenfga_writeauthorizationmodel"
       },
-      "name": "riffdb_openfga_write_authorization_model",
+      "name": "openfga_write_authorization_model",
       "operation_name": "WriteAuthorizationModel",
       "plan_hash": "a7f16b5a4efcdc042732ff1639541219c628886737624957fd99f399d481a78b",
       "result_schema": {
@@ -2411,7 +2417,7 @@
   ],
   "predecessor_schema": "riffdb-generated-application-operations/v5",
   "reactive_tools": [],
-  "schema": "riffdb-generated-application-operations/v6",
+  "schema": "riffdb-generated-application-operations/v7",
   "tools": [
     {
       "annotations": {
@@ -2420,7 +2426,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact GetAssertionSet named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact GetAssertionSet named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -2445,7 +2451,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_get_assertion_set (inputs: model_id, store_id; outcomes: Found, NotFound).",
+        "description": "Executes read-only RiffDB named query openfga/get_assertion_set (inputs: model_id, store_id; outcomes: Found, NotFound).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -2463,7 +2469,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_openfga_get_assertion_set",
+        "name": "openfga_get_assertion_set",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -2522,10 +2528,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/openfga_get_assertion_set"
+        "title": "Query openfga/get_assertion_set"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_get_assertion_set",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_get_assertion_set",
       "operation_name": "GetAssertionSet",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2594,7 +2600,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact GetAuthorizationModel named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact GetAuthorizationModel named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -2619,7 +2625,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_get_authorization_model (inputs: model_id, store_id; outcomes: Found, NotFound).",
+        "description": "Executes read-only RiffDB named query openfga/get_authorization_model (inputs: model_id, store_id; outcomes: Found, NotFound).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -2637,7 +2643,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_openfga_get_authorization_model",
+        "name": "openfga_get_authorization_model",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -2696,10 +2702,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/openfga_get_authorization_model"
+        "title": "Query openfga/get_authorization_model"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_get_authorization_model",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_get_authorization_model",
       "operation_name": "GetAuthorizationModel",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2768,7 +2774,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact GetStore named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact GetStore named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -2793,7 +2799,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_get_store (inputs: registry_id, store_id; outcomes: Found, NotFound).",
+        "description": "Executes read-only RiffDB named query openfga/get_store (inputs: registry_id, store_id; outcomes: Found, NotFound).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -2811,7 +2817,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_openfga_get_store",
+        "name": "openfga_get_store",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -2873,10 +2879,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/openfga_get_store"
+        "title": "Query openfga/get_store"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_get_store",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_get_store",
       "operation_name": "GetStore",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2948,7 +2954,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact GetTupleState named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact GetTupleState named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -2985,7 +2991,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_get_tuple_state (inputs: object_id, object_type, relation, store_id, user; outcomes: Found, NotFound).",
+        "description": "Executes read-only RiffDB named query openfga/get_tuple_state (inputs: object_id, object_type, relation, store_id, user; outcomes: Found, NotFound).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -3015,7 +3021,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_openfga_get_tuple_state",
+        "name": "openfga_get_tuple_state",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -3121,10 +3127,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/openfga_get_tuple_state"
+        "title": "Query openfga/get_tuple_state"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_get_tuple_state",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_get_tuple_state",
       "operation_name": "GetTupleState",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3240,7 +3246,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact LatestAuthorizationModel named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact LatestAuthorizationModel named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3261,7 +3267,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_latest_authorization_model (inputs: store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/latest_authorization_model (inputs: store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -3275,7 +3281,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_openfga_latest_authorization_model",
+        "name": "openfga_latest_authorization_model",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -3325,10 +3331,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/openfga_latest_authorization_model"
+        "title": "Query openfga/latest_authorization_model"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_latest_authorization_model",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_latest_authorization_model",
       "operation_name": "LatestAuthorizationModel",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3388,7 +3394,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ListAuthorizationModels named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ListAuthorizationModels named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3428,7 +3434,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_list_authorization_models (inputs: after, limit, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/list_authorization_models (inputs: after, limit, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -3461,7 +3467,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_list_authorization_models",
+        "name": "openfga_list_authorization_models",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -3469,6 +3475,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -3484,7 +3497,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -3543,10 +3557,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_list_authorization_models"
+        "title": "Query openfga/list_authorization_models"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_list_authorization_models",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_list_authorization_models",
       "operation_name": "ListAuthorizationModels",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3555,6 +3569,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -3570,7 +3591,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -3638,7 +3660,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ListStoresAll named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ListStoresAll named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3678,7 +3700,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_list_stores_all (inputs: after, limit, registry_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/list_stores_all (inputs: after, limit, registry_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -3711,7 +3733,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_list_stores_all",
+        "name": "openfga_list_stores_all",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -3719,6 +3741,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -3734,7 +3763,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -3796,10 +3826,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_list_stores_all"
+        "title": "Query openfga/list_stores_all"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_list_stores_all",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_list_stores_all",
       "operation_name": "ListStoresAll",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3808,6 +3838,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -3823,7 +3860,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -3894,7 +3932,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ListStoresByIds named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ListStoresByIds named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -3943,7 +3981,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_list_stores_by_ids (inputs: after, ids, limit, registry_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/list_stores_by_ids (inputs: after, ids, limit, registry_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -3985,7 +4023,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_list_stores_by_ids",
+        "name": "openfga_list_stores_by_ids",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -3993,6 +4031,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -4008,7 +4053,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -4070,10 +4116,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_list_stores_by_ids"
+        "title": "Query openfga/list_stores_by_ids"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_list_stores_by_ids",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_list_stores_by_ids",
       "operation_name": "ListStoresByIds",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4082,6 +4128,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -4097,7 +4150,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -4168,7 +4222,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ListStoresByIdsAndName named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ListStoresByIdsAndName named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -4221,7 +4275,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_list_stores_by_ids_and_name (inputs: after, ids, limit, name, registry_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/list_stores_by_ids_and_name (inputs: after, ids, limit, name, registry_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -4267,7 +4321,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_list_stores_by_ids_and_name",
+        "name": "openfga_list_stores_by_ids_and_name",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -4275,6 +4329,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -4290,7 +4351,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -4352,10 +4414,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_list_stores_by_ids_and_name"
+        "title": "Query openfga/list_stores_by_ids_and_name"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_list_stores_by_ids_and_name",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_list_stores_by_ids_and_name",
       "operation_name": "ListStoresByIdsAndName",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4364,6 +4426,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -4379,7 +4448,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -4450,7 +4520,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ListStoresByName named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ListStoresByName named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -4494,7 +4564,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_list_stores_by_name (inputs: after, limit, name, registry_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/list_stores_by_name (inputs: after, limit, name, registry_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -4531,7 +4601,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_list_stores_by_name",
+        "name": "openfga_list_stores_by_name",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -4539,6 +4609,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -4554,7 +4631,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -4616,10 +4694,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_list_stores_by_name"
+        "title": "Query openfga/list_stores_by_name"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_list_stores_by_name",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_list_stores_by_name",
       "operation_name": "ListStoresByName",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4628,6 +4706,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -4643,7 +4728,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -4714,7 +4800,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadAllTuples named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadAllTuples named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -4754,7 +4840,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_all_tuples (inputs: after, limit, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_all_tuples (inputs: after, limit, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -4787,7 +4873,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_all_tuples",
+        "name": "openfga_read_all_tuples",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -4795,6 +4881,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -4810,7 +4903,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -4888,10 +4982,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_all_tuples"
+        "title": "Query openfga/read_all_tuples"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_all_tuples",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_all_tuples",
       "operation_name": "ReadAllTuples",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4900,6 +4994,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -4915,7 +5016,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -5002,7 +5104,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadAllTuplesWithConditions named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadAllTuplesWithConditions named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -5046,7 +5148,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_all_tuples_with_conditions (inputs: after, condition, limit, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_all_tuples_with_conditions (inputs: after, condition, limit, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -5083,7 +5185,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_all_tuples_with_conditions",
+        "name": "openfga_read_all_tuples_with_conditions",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -5091,6 +5193,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -5106,7 +5215,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -5184,10 +5294,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_all_tuples_with_conditions"
+        "title": "Query openfga/read_all_tuples_with_conditions"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_all_tuples_with_conditions",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_all_tuples_with_conditions",
       "operation_name": "ReadAllTuplesWithConditions",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5196,6 +5306,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -5211,7 +5328,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -5298,7 +5416,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadChangesAsc named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadChangesAsc named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -5352,7 +5470,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_changes_asc (inputs: after, horizon, limit, start, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_changes_asc (inputs: after, horizon, limit, start, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -5399,7 +5517,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_changes_asc",
+        "name": "openfga_read_changes_asc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -5407,6 +5525,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -5422,7 +5547,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -5512,10 +5638,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_changes_asc"
+        "title": "Query openfga/read_changes_asc"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_changes_asc",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_changes_asc",
       "operation_name": "ReadChangesAsc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5524,6 +5650,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -5539,7 +5672,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -5638,7 +5772,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadChangesByObjectAsc named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadChangesByObjectAsc named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -5696,7 +5830,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_changes_by_object_asc (inputs: after, horizon, limit, object_type, start, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_changes_by_object_asc (inputs: after, horizon, limit, object_type, start, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -5747,7 +5881,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_changes_by_object_asc",
+        "name": "openfga_read_changes_by_object_asc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -5755,6 +5889,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -5770,7 +5911,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -5860,10 +6002,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_changes_by_object_asc"
+        "title": "Query openfga/read_changes_by_object_asc"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_changes_by_object_asc",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_changes_by_object_asc",
       "operation_name": "ReadChangesByObjectAsc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5872,6 +6014,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -5887,7 +6036,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -5986,7 +6136,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadChangesByObjectDesc named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadChangesByObjectDesc named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -6034,7 +6184,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_changes_by_object_desc (inputs: after, horizon, limit, object_type, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_changes_by_object_desc (inputs: after, horizon, limit, object_type, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -6075,7 +6225,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_changes_by_object_desc",
+        "name": "openfga_read_changes_by_object_desc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -6083,6 +6233,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -6098,7 +6255,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -6188,10 +6346,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_changes_by_object_desc"
+        "title": "Query openfga/read_changes_by_object_desc"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_changes_by_object_desc",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_changes_by_object_desc",
       "operation_name": "ReadChangesByObjectDesc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6200,6 +6358,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -6215,7 +6380,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -6314,7 +6480,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadChangesDesc named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadChangesDesc named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -6358,7 +6524,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_changes_desc (inputs: after, horizon, limit, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_changes_desc (inputs: after, horizon, limit, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -6395,7 +6561,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_changes_desc",
+        "name": "openfga_read_changes_desc",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -6403,6 +6569,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -6418,7 +6591,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -6508,10 +6682,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_changes_desc"
+        "title": "Query openfga/read_changes_desc"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_changes_desc",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_changes_desc",
       "operation_name": "ReadChangesDesc",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6520,6 +6694,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -6535,7 +6716,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -6634,7 +6816,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadStartingWithUser named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadStartingWithUser named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -6686,7 +6868,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_starting_with_user (inputs: after, limit, object_type, relation, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_starting_with_user (inputs: after, limit, object_type, relation, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -6731,7 +6913,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_starting_with_user",
+        "name": "openfga_read_starting_with_user",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -6739,6 +6921,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -6754,7 +6943,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -6832,10 +7022,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_starting_with_user"
+        "title": "Query openfga/read_starting_with_user"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_starting_with_user",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_starting_with_user",
       "operation_name": "ReadStartingWithUser",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -6844,6 +7034,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -6859,7 +7056,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -6946,7 +7144,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadStartingWithUserAndObjects named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadStartingWithUserAndObjects named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -7007,7 +7205,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_starting_with_user_and_objects (inputs: after, limit, object_ids, object_type, relation, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_starting_with_user_and_objects (inputs: after, limit, object_ids, object_type, relation, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -7061,7 +7259,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_starting_with_user_and_objects",
+        "name": "openfga_read_starting_with_user_and_objects",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -7069,6 +7267,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -7084,7 +7289,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -7162,10 +7368,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_starting_with_user_and_objects"
+        "title": "Query openfga/read_starting_with_user_and_objects"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_starting_with_user_and_objects",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_starting_with_user_and_objects",
       "operation_name": "ReadStartingWithUserAndObjects",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7174,6 +7380,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -7189,7 +7402,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -7276,7 +7490,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadStartingWithUserObjectsCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadStartingWithUserObjectsCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -7341,7 +7555,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_starting_with_user_objects_condition (inputs: after, condition, limit, object_ids, object_type, relation, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_starting_with_user_objects_condition (inputs: after, condition, limit, object_ids, object_type, relation, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -7399,7 +7613,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_starting_with_user_objects_condition",
+        "name": "openfga_read_starting_with_user_objects_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -7407,6 +7621,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -7422,7 +7643,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -7500,10 +7722,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_starting_with_user_objects_condition"
+        "title": "Query openfga/read_starting_with_user_objects_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_starting_with_user_objects_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_starting_with_user_objects_condition",
       "operation_name": "ReadStartingWithUserObjectsCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7512,6 +7734,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -7527,7 +7756,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -7614,7 +7844,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadStartingWithUserWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadStartingWithUserWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -7670,7 +7900,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_starting_with_user_with_condition (inputs: after, condition, limit, object_type, relation, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_starting_with_user_with_condition (inputs: after, condition, limit, object_type, relation, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -7719,7 +7949,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_starting_with_user_with_condition",
+        "name": "openfga_read_starting_with_user_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -7727,6 +7957,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -7742,7 +7979,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -7820,10 +8058,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_starting_with_user_with_condition"
+        "title": "Query openfga/read_starting_with_user_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_starting_with_user_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_starting_with_user_with_condition",
       "operation_name": "ReadStartingWithUserWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7832,6 +8070,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -7847,7 +8092,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -7934,7 +8180,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTupleExact named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTupleExact named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -7971,7 +8217,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuple_exact (inputs: object_id, object_type, relation, store_id, user; outcomes: Found, NotFound).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuple_exact (inputs: object_id, object_type, relation, store_id, user; outcomes: Found, NotFound).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -8001,7 +8247,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_openfga_read_tuple_exact",
+        "name": "openfga_read_tuple_exact",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -8079,10 +8325,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/openfga_read_tuple_exact"
+        "title": "Query openfga/read_tuple_exact"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuple_exact",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuple_exact",
       "operation_name": "ReadTupleExact",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8170,7 +8416,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTupleExactWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTupleExactWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -8211,7 +8457,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuple_exact_with_condition (inputs: condition, object_id, object_type, relation, store_id, user; outcomes: Found, NotFound).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuple_exact_with_condition (inputs: condition, object_id, object_type, relation, store_id, user; outcomes: Found, NotFound).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -8245,7 +8491,7 @@
           ],
           "type": "object"
         },
-        "name": "riffdb_openfga_read_tuple_exact_with_condition",
+        "name": "openfga_read_tuple_exact_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "oneOf": [
@@ -8323,10 +8569,10 @@
           ],
           "type": "object"
         },
-        "title": "Query riffdb/openfga_read_tuple_exact_with_condition"
+        "title": "Query openfga/read_tuple_exact_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuple_exact_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuple_exact_with_condition",
       "operation_name": "ReadTupleExactWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8414,7 +8660,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByObject named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByObject named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -8462,7 +8708,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_object (inputs: after, limit, object_id, object_type, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_object (inputs: after, limit, object_id, object_type, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -8503,7 +8749,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_object",
+        "name": "openfga_read_tuples_by_object",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -8511,6 +8757,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -8526,7 +8779,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -8604,10 +8858,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_object"
+        "title": "Query openfga/read_tuples_by_object"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_object",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_object",
       "operation_name": "ReadTuplesByObject",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8616,6 +8870,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -8631,7 +8892,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -8718,7 +8980,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByObjectRelation named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByObjectRelation named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -8770,7 +9032,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_object_relation (inputs: after, limit, object_id, object_type, relation, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_object_relation (inputs: after, limit, object_id, object_type, relation, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -8815,7 +9077,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_object_relation",
+        "name": "openfga_read_tuples_by_object_relation",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -8823,6 +9085,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -8838,7 +9107,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -8916,10 +9186,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_object_relation"
+        "title": "Query openfga/read_tuples_by_object_relation"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_object_relation",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_object_relation",
       "operation_name": "ReadTuplesByObjectRelation",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8928,6 +9198,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -8943,7 +9220,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -9030,7 +9308,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByObjectRelationWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByObjectRelationWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9086,7 +9364,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_object_relation_with_condition (inputs: after, condition, limit, object_id, object_type, relation, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_object_relation_with_condition (inputs: after, condition, limit, object_id, object_type, relation, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -9135,7 +9413,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_object_relation_with_condition",
+        "name": "openfga_read_tuples_by_object_relation_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -9143,6 +9421,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -9158,7 +9443,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -9236,10 +9522,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_object_relation_with_condition"
+        "title": "Query openfga/read_tuples_by_object_relation_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_object_relation_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_object_relation_with_condition",
       "operation_name": "ReadTuplesByObjectRelationWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9248,6 +9534,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -9263,7 +9556,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -9350,7 +9644,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByObjectUser named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByObjectUser named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9402,7 +9696,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_object_user (inputs: after, limit, object_id, object_type, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_object_user (inputs: after, limit, object_id, object_type, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -9447,7 +9741,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_object_user",
+        "name": "openfga_read_tuples_by_object_user",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -9455,6 +9749,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -9470,7 +9771,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -9548,10 +9850,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_object_user"
+        "title": "Query openfga/read_tuples_by_object_user"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_object_user",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_object_user",
       "operation_name": "ReadTuplesByObjectUser",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9560,6 +9862,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -9575,7 +9884,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -9662,7 +9972,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByObjectUserWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByObjectUserWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -9718,7 +10028,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_object_user_with_condition (inputs: after, condition, limit, object_id, object_type, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_object_user_with_condition (inputs: after, condition, limit, object_id, object_type, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -9767,7 +10077,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_object_user_with_condition",
+        "name": "openfga_read_tuples_by_object_user_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -9775,6 +10085,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -9790,7 +10107,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -9868,10 +10186,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_object_user_with_condition"
+        "title": "Query openfga/read_tuples_by_object_user_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_object_user_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_object_user_with_condition",
       "operation_name": "ReadTuplesByObjectUserWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -9880,6 +10198,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -9895,7 +10220,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -9982,7 +10308,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByObjectWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByObjectWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10034,7 +10360,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_object_with_condition (inputs: after, condition, limit, object_id, object_type, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_object_with_condition (inputs: after, condition, limit, object_id, object_type, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10079,7 +10405,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_object_with_condition",
+        "name": "openfga_read_tuples_by_object_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10087,6 +10413,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -10102,7 +10435,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -10180,10 +10514,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_object_with_condition"
+        "title": "Query openfga/read_tuples_by_object_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_object_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_object_with_condition",
       "operation_name": "ReadTuplesByObjectWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10192,6 +10526,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -10207,7 +10548,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -10294,7 +10636,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByRelationUser named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByRelationUser named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10342,7 +10684,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_relation_user (inputs: after, limit, relation, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_relation_user (inputs: after, limit, relation, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10383,7 +10725,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_relation_user",
+        "name": "openfga_read_tuples_by_relation_user",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10391,6 +10733,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -10406,7 +10755,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -10484,10 +10834,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_relation_user"
+        "title": "Query openfga/read_tuples_by_relation_user"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_relation_user",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_relation_user",
       "operation_name": "ReadTuplesByRelationUser",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10496,6 +10846,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -10511,7 +10868,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -10598,7 +10956,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByRelationUserWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByRelationUserWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10650,7 +11008,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_relation_user_with_condition (inputs: after, condition, limit, relation, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_relation_user_with_condition (inputs: after, condition, limit, relation, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10695,7 +11053,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_relation_user_with_condition",
+        "name": "openfga_read_tuples_by_relation_user_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10703,6 +11061,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -10718,7 +11083,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -10796,10 +11162,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_relation_user_with_condition"
+        "title": "Query openfga/read_tuples_by_relation_user_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_relation_user_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_relation_user_with_condition",
       "operation_name": "ReadTuplesByRelationUserWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -10808,6 +11174,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -10823,7 +11196,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -10910,7 +11284,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByType named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByType named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -10954,7 +11328,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_type (inputs: after, limit, object_type, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_type (inputs: after, limit, object_type, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10991,7 +11365,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_type",
+        "name": "openfga_read_tuples_by_type",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -10999,6 +11373,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -11014,7 +11395,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -11092,10 +11474,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_type"
+        "title": "Query openfga/read_tuples_by_type"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_type",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_type",
       "operation_name": "ReadTuplesByType",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -11104,6 +11486,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -11119,7 +11508,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -11206,7 +11596,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByTypeRelation named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByTypeRelation named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -11254,7 +11644,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_type_relation (inputs: after, limit, object_type, relation, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_type_relation (inputs: after, limit, object_type, relation, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11295,7 +11685,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_type_relation",
+        "name": "openfga_read_tuples_by_type_relation",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11303,6 +11693,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -11318,7 +11715,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -11396,10 +11794,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_type_relation"
+        "title": "Query openfga/read_tuples_by_type_relation"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_type_relation",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_type_relation",
       "operation_name": "ReadTuplesByTypeRelation",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -11408,6 +11806,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -11423,7 +11828,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -11510,7 +11916,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByTypeRelationUser named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByTypeRelationUser named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -11562,7 +11968,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_type_relation_user (inputs: after, limit, object_type, relation, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_type_relation_user (inputs: after, limit, object_type, relation, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11607,7 +12013,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_type_relation_user",
+        "name": "openfga_read_tuples_by_type_relation_user",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11615,6 +12021,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -11630,7 +12043,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -11708,10 +12122,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_type_relation_user"
+        "title": "Query openfga/read_tuples_by_type_relation_user"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_type_relation_user",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_type_relation_user",
       "operation_name": "ReadTuplesByTypeRelationUser",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -11720,6 +12134,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -11735,7 +12156,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -11822,7 +12244,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByTypeRelationUserWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByTypeRelationUserWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -11878,7 +12300,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_type_relation_user_with_condition (inputs: after, condition, limit, object_type, relation, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_type_relation_user_with_condition (inputs: after, condition, limit, object_type, relation, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11927,7 +12349,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_type_relation_user_with_condition",
+        "name": "openfga_read_tuples_by_type_relation_user_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -11935,6 +12357,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -11950,7 +12379,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -12028,10 +12458,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_type_relation_user_with_condition"
+        "title": "Query openfga/read_tuples_by_type_relation_user_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_type_relation_user_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_type_relation_user_with_condition",
       "operation_name": "ReadTuplesByTypeRelationUserWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12040,6 +12470,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -12055,7 +12492,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -12142,7 +12580,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByTypeRelationWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByTypeRelationWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -12194,7 +12632,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_type_relation_with_condition (inputs: after, condition, limit, object_type, relation, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_type_relation_with_condition (inputs: after, condition, limit, object_type, relation, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12239,7 +12677,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_type_relation_with_condition",
+        "name": "openfga_read_tuples_by_type_relation_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12247,6 +12685,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -12262,7 +12707,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -12340,10 +12786,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_type_relation_with_condition"
+        "title": "Query openfga/read_tuples_by_type_relation_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_type_relation_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_type_relation_with_condition",
       "operation_name": "ReadTuplesByTypeRelationWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12352,6 +12798,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -12367,7 +12820,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -12454,7 +12908,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByTypeUser named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByTypeUser named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -12502,7 +12956,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_type_user (inputs: after, limit, object_type, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_type_user (inputs: after, limit, object_type, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12543,7 +12997,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_type_user",
+        "name": "openfga_read_tuples_by_type_user",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12551,6 +13005,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -12566,7 +13027,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -12644,10 +13106,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_type_user"
+        "title": "Query openfga/read_tuples_by_type_user"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_type_user",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_type_user",
       "operation_name": "ReadTuplesByTypeUser",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12656,6 +13118,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -12671,7 +13140,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -12758,7 +13228,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByTypeUserWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByTypeUserWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -12810,7 +13280,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_type_user_with_condition (inputs: after, condition, limit, object_type, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_type_user_with_condition (inputs: after, condition, limit, object_type, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12855,7 +13325,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_type_user_with_condition",
+        "name": "openfga_read_tuples_by_type_user_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -12863,6 +13333,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -12878,7 +13355,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -12956,10 +13434,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_type_user_with_condition"
+        "title": "Query openfga/read_tuples_by_type_user_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_type_user_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_type_user_with_condition",
       "operation_name": "ReadTuplesByTypeUserWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12968,6 +13446,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -12983,7 +13468,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -13070,7 +13556,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByTypeWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByTypeWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -13118,7 +13604,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_type_with_condition (inputs: after, condition, limit, object_type, store_id; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_type_with_condition (inputs: after, condition, limit, object_type, store_id; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13159,7 +13645,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_type_with_condition",
+        "name": "openfga_read_tuples_by_type_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13167,6 +13653,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -13182,7 +13675,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -13260,10 +13754,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_type_with_condition"
+        "title": "Query openfga/read_tuples_by_type_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_type_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_type_with_condition",
       "operation_name": "ReadTuplesByTypeWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13272,6 +13766,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -13287,7 +13788,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -13374,7 +13876,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByUser named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByUser named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -13418,7 +13920,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_user (inputs: after, limit, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_user (inputs: after, limit, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13455,7 +13957,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_user",
+        "name": "openfga_read_tuples_by_user",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13463,6 +13965,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -13478,7 +13987,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -13556,10 +14066,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_user"
+        "title": "Query openfga/read_tuples_by_user"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_user",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_user",
       "operation_name": "ReadTuplesByUser",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13568,6 +14078,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -13583,7 +14100,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -13670,7 +14188,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadTuplesByUserWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadTuplesByUserWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -13718,7 +14236,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_tuples_by_user_with_condition (inputs: after, condition, limit, store_id, user; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_tuples_by_user_with_condition (inputs: after, condition, limit, store_id, user; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13759,7 +14277,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_tuples_by_user_with_condition",
+        "name": "openfga_read_tuples_by_user_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -13767,6 +14285,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -13782,7 +14307,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -13860,10 +14386,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_tuples_by_user_with_condition"
+        "title": "Query openfga/read_tuples_by_user_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_tuples_by_user_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_tuples_by_user_with_condition",
       "operation_name": "ReadTuplesByUserWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13872,6 +14398,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -13887,7 +14420,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -13974,7 +14508,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadUsersetByKind named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadUsersetByKind named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -14030,7 +14564,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_userset_by_kind (inputs: after, limit, object_id, object_type, relation, store_id, user_kind; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_userset_by_kind (inputs: after, limit, object_id, object_type, relation, store_id, user_kind; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -14079,7 +14613,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_userset_by_kind",
+        "name": "openfga_read_userset_by_kind",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -14087,6 +14621,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -14102,7 +14643,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -14180,10 +14722,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_userset_by_kind"
+        "title": "Query openfga/read_userset_by_kind"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_userset_by_kind",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_userset_by_kind",
       "operation_name": "ReadUsersetByKind",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -14192,6 +14734,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -14207,7 +14756,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -14294,7 +14844,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadUsersetByKindTypeRelation named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadUsersetByKindTypeRelation named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -14358,7 +14908,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_userset_by_kind_type_relation (inputs: after, limit, object_id, object_type, relation, store_id, user_kind, user_object_type, user_relation...",
+        "description": "Executes read-only RiffDB named query openfga/read_userset_by_kind_type_relation (inputs: after, limit, object_id, object_type, relation, store_id, user_kind, user_object_type, user_relation; outco...",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -14415,7 +14965,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_userset_by_kind_type_relation",
+        "name": "openfga_read_userset_by_kind_type_relation",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -14423,6 +14973,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -14438,7 +14995,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -14516,10 +15074,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_userset_by_kind_type_relation"
+        "title": "Query openfga/read_userset_by_kind_type_relation"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_userset_by_kind_type_relation",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_userset_by_kind_type_relation",
       "operation_name": "ReadUsersetByKindTypeRelation",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -14528,6 +15086,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -14543,7 +15108,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -14630,7 +15196,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadUsersetByKindTypeRelationWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadUsersetByKindTypeRelationWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -14698,7 +15264,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_userset_by_kind_type_relation_with_condition (inputs: after, condition, limit, object_id, object_type, relation, store_id, user_kind, user_...",
+        "description": "Executes read-only RiffDB named query openfga/read_userset_by_kind_type_relation_with_condition (inputs: after, condition, limit, object_id, object_type, relation, store_id, user_kind, user_object_...",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -14759,7 +15325,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_userset_by_kind_type_relation_with_condition",
+        "name": "openfga_read_userset_by_kind_type_relation_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -14767,6 +15333,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -14782,7 +15355,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -14860,10 +15434,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_userset_by_kind_type_relation_with_condition"
+        "title": "Query openfga/read_userset_by_kind_type_relation_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_userset_by_kind_type_relation_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_userset_by_kind_type_relation_with_condition",
       "operation_name": "ReadUsersetByKindTypeRelationWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -14872,6 +15446,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -14887,7 +15468,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },
@@ -14974,7 +15556,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Execute the exact ReadUsersetByKindWithCondition named query from immutable module riffdb_openfga.",
+      "description": "Execute the exact ReadUsersetByKindWithCondition named query from immutable module openfga.",
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
@@ -15034,7 +15616,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Executes read-only RiffDB named query riffdb/openfga_read_userset_by_kind_with_condition (inputs: after, condition, limit, object_id, object_type, relation, store_id, user_kind; outcomes: Found).",
+        "description": "Executes read-only RiffDB named query openfga/read_userset_by_kind_with_condition (inputs: after, condition, limit, object_id, object_type, relation, store_id, user_kind; outcomes: Found).",
         "inputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -15087,7 +15669,7 @@
           "type": "object",
           "x-riffdb-continuationParameter": "after"
         },
-        "name": "riffdb_openfga_read_userset_by_kind_with_condition",
+        "name": "openfga_read_userset_by_kind_with_condition",
         "outputSchema": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
@@ -15095,6 +15677,13 @@
             "page": {
               "additionalProperties": false,
               "properties": {
+                "disposition": {
+                  "enum": [
+                    "page",
+                    "bounded_progress"
+                  ],
+                  "type": "string"
+                },
                 "next_cursor": {
                   "anyOf": [
                     {
@@ -15110,7 +15699,8 @@
                 }
               },
               "required": [
-                "next_cursor"
+                "next_cursor",
+                "disposition"
               ],
               "type": "object"
             },
@@ -15188,10 +15778,10 @@
           "type": "object",
           "x-riffdb-resultProfile": "paginated-envelope-v1"
         },
-        "title": "Query riffdb/openfga_read_userset_by_kind_with_condition"
+        "title": "Query openfga/read_userset_by_kind_with_condition"
       },
-      "module_hash": "f80626c18e9c3882fe3d08f0f69fef417795780519f25f3c2d8f928bdde132da",
-      "name": "riffdb_openfga_read_userset_by_kind_with_condition",
+      "module_hash": "6c85ff14d2712b1049d1d30b641933aab97bba410a5e6b9d5383cb6606c77c9f",
+      "name": "openfga_read_userset_by_kind_with_condition",
       "operation_name": "ReadUsersetByKindWithCondition",
       "result_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -15200,6 +15790,13 @@
           "page": {
             "additionalProperties": false,
             "properties": {
+              "disposition": {
+                "enum": [
+                  "page",
+                  "bounded_progress"
+                ],
+                "type": "string"
+              },
               "next_cursor": {
                 "anyOf": [
                   {
@@ -15215,7 +15812,8 @@
               }
             },
             "required": [
-              "next_cursor"
+              "next_cursor",
+              "disposition"
             ],
             "type": "object"
           },

@@ -88,6 +88,7 @@ func TestPinnedOpenFGADatastoreSurface(t *testing.T) {
 		"ListStores",
 		"MaxTuplesPerWrite",
 		"MaxTypesPerAuthorizationModel",
+		"Querier",
 		"Read",
 		"ReadAssertions",
 		"ReadAuthorizationModel",

@@ -14,12 +14,12 @@ import (
 const (
 	// ApplicationManifestHash is the exact manifest hash recorded in
 	// riffdb.application.lock.json for this compiled application.
-	ApplicationManifestHash = "df93e7643384c2aeb081dd48ef364e707fa481fb02dd77390e731ce7ae3fe5b2"
+	ApplicationManifestHash = "bda136b5720106de8bd3e707d0d68bb185c8881bc9f16107db5cc052202bb9e5"
 
 	// OperationCatalogHash is the exact operation catalog (MCP tools.json)
 	// content hash recorded in riffdb.application.lock.json for this
 	// compiled application.
-	OperationCatalogHash = "c591ea9d777eac3ec224923d13daf6b7c5aa111d9bb2909bb1f62ee1dd4081ef"
+	OperationCatalogHash = "f4659c766514379d00621ae70a6b8dedc44fb5e27a18b661ba3b09ca6bbd3166"
 
 	// QueryModuleHash is the compiled RiffQL query module hash for this
 	// application.
@@ -40,7 +40,7 @@ const (
 
 	// DefaultRoleDefinitionHash is the exact role definition hash recorded in
 	// riffdb.application.lock.json for DefaultRole.
-	DefaultRoleDefinitionHash = "13d7b88022aedc23727857be88d805eb2582e2e1dd49b51b95913c52f05ec014"
+	DefaultRoleDefinitionHash = "8ea1fef41688c2c676043618a4c3bfdb75890e39a7e2abd2a17fd4b8aa906bc9"
 
 	// DefaultDatabase is the default database name configured in riffdb.toml.
 	DefaultDatabase = "openfga-development"

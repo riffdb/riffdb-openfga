@@ -12,15 +12,15 @@ import (
 const (
 	// AdapterVersion is the release version of this riffdb-openfga module and
 	// standalone server binary.
-	AdapterVersion = "v0.3.5"
+	AdapterVersion = "v0.4.0"
 
 	// OpenFGAVersion is the exact upstream server version whose datastore
 	// contract this module targets.
-	OpenFGAVersion = "v1.18.3"
+	OpenFGAVersion = "v1.23.1"
 
 	// RiffDBDriverVersion is the immutable RiffDB Go driver release used to
 	// generate and verify this adapter.
-	RiffDBDriverVersion = "v0.2.5"
+	RiffDBDriverVersion = "v0.3.1"
 
 	// MaxTuplesPerWrite matches OpenFGA's default atomic write bound. The
 	// compiled profile separately proves a bounded aggregate byte budget.
