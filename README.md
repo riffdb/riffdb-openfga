@@ -64,7 +64,107 @@ docker build -t openfga-riffdb .
 make run-dev
 ```
 
-### 2. Programmatic Go Embedding
+### 2. Deploying the Bundled RiffDB Application
+
+This repository ships a complete, locked RiffDB application tree at the
+repository root (`riffdb.application.json`, `riffdb.application.lock.json`,
+`riffdb/contract.riff`, and `riffdb/queries/*.riffq`). Before starting
+`openfga-riffdb` against a `riffdbd` instance, deploy the bundled application
+and provision its application role using `riffdb application deploy`:
+
+```bash
+riffdb \
+  --endpoint https://riffdbd:7443 \
+  --tls-trust-root /run/secrets/ca.pem \
+  --database openfga \
+  --credential-file /var/lib/riffdb/bootstrap/operator-openfga.credential \
+  application deploy \
+  ./riffdb.application.json \
+  --lock ./riffdb.application.lock.json \
+  --provision-role OpenFGAServerProduction \
+  --credential-output /run/secrets/openfga-role.credential \
+  --driver-socket /run/riffdb/openfga-driver.sock \
+  --driver-config-output /run/secrets/openfga-driverd.toml \
+  --driver-env-output /run/secrets/openfga-driver.env
+```
+
+#### How `--driver-env-output` maps to `openfga-riffdb`
+
+`--driver-env-output` writes the exact public identity variables for the
+deployed database and role (without embedding any bearer secret):
+
+- `RIFFDB_DATABASE` -> `--riffdb-database` (also read from `OPENFGA_RIFFDB_DATABASE` or `RIFFDB_DATABASE`)
+- `RIFFDB_REMOTE_HASH` -> `--riffdb-remote-identity-hash` (also read automatically from `OPENFGA_RIFFDB_REMOTE_IDENTITY_HASH`, `RIFFDB_REMOTE_IDENTITY_HASH`, or `RIFFDB_REMOTE_HASH`)
+- `RIFFDB_ROLE`, `RIFFDB_ROLE_HASH`, `RIFFDB_MANIFEST_HASH`, `RIFFDB_CATALOG_HASH`, `RIFFDB_BUNDLE_HASH` -> optional explicit identity assertion flags below
+
+Because `openfga-riffdb` compiles in `riffdbopenfga.DefaultIdentity` (the
+role, manifest, catalog, and contract bundle hashes from this repository's
+exact lock), you only need to supply the runtime socket, database (when
+multi-database), and remote identity hash from `--driver-env-output`:
+
+| Flag | Environment variables | Required? | Purpose |
+|---|---|---|---|
+| `--riffdb-socket` | `OPENFGA_RIFFDB_SOCKET`, `RIFFDB_DRIVER_SOCKET`, `RIFFDB_SOCKET` | **Required** | Local `riffdb-driverd` Unix socket path |
+| `--riffdb-remote-identity-hash` | `OPENFGA_RIFFDB_REMOTE_IDENTITY_HASH`, `RIFFDB_REMOTE_IDENTITY_HASH`, `RIFFDB_REMOTE_HASH` | **Required** | Expected remote `riffdbd` identity SHA-256 (`RIFFDB_REMOTE_HASH` from `--driver-env-output`) |
+| `--riffdb-database` | `OPENFGA_RIFFDB_DATABASE`, `RIFFDB_DATABASE` | **Required on multi-DB servers** (default `openfga`) | Target `[databases.<alias>]` alias on `riffdbd` |
+| `--riffdb-role` | `OPENFGA_RIFFDB_ROLE`, `RIFFDB_ROLE` | Optional (compiled default) | Explicit role assertion override |
+| `--riffdb-role-hash` | `OPENFGA_RIFFDB_ROLE_HASH`, `RIFFDB_ROLE_HASH` | Optional (compiled default) | Explicit role definition SHA-256 assertion |
+| `--riffdb-catalog-hash` | `OPENFGA_RIFFDB_CATALOG_HASH`, `RIFFDB_CATALOG_HASH` | Optional (compiled default) | Explicit operation catalog SHA-256 assertion |
+| `--riffdb-manifest-hash` | `OPENFGA_RIFFDB_MANIFEST_HASH`, `RIFFDB_MANIFEST_HASH` | Optional (compiled default) | Explicit application manifest SHA-256 assertion |
+| `--riffdb-bundle-hash` | `OPENFGA_RIFFDB_BUNDLE_HASH`, `RIFFDB_BUNDLE_HASH` | Optional (compiled default) | Explicit contract bundle SHA-256 assertion |
+| `--riffdb-tenant` | `OPENFGA_RIFFDB_TENANT`, `RIFFDB_TENANT` | Optional | Optional RiffDB tenant scope |
+| `--riffdb-command-attempts` | `OPENFGA_RIFFDB_COMMAND_ATTEMPTS` | Optional (default `3`, range `1..=10`) | Bounded retry budget for idempotent commands |
+
+#### Complete Multi-Database Example
+
+When one `riffdbd` process hosts both an application database (for example
+`todos`) and an `openfga` database (`[databases.todos]` and `[databases.openfga]`
+in `riffdbd.toml`), deploy the OpenFGA application tree specifically to
+`--database openfga`, start `riffdb-driverd` for the OpenFGA role credential,
+and pass `RIFFDB_REMOTE_HASH` from `--driver-env-output` to `openfga-riffdb`:
+
+```bash
+# 1. Deploy the bundled OpenFGA application tree into the `openfga` database alias
+riffdb \
+  --endpoint https://riffdbd:7443 \
+  --tls-trust-root /run/secrets/ca.pem \
+  --database openfga \
+  --credential-file /var/lib/riffdb/bootstrap/operator-openfga.credential \
+  application deploy \
+  ./riffdb.application.json \
+  --lock ./riffdb.application.lock.json \
+  --provision-role OpenFGAServerProduction \
+  --credential-output /run/secrets/openfga-role.credential \
+  --driver-socket /run/riffdb/openfga-driver.sock \
+  --driver-config-output /run/secrets/openfga-driverd.toml \
+  --driver-env-output /run/secrets/openfga-driver.env
+
+# 2. Load the generated identity variables (including RIFFDB_REMOTE_HASH)
+set -a
+. /run/secrets/openfga-driver.env
+set +a
+
+# 3. Start openfga-riffdb against the `openfga` database via riffdb-driverd
+./openfga-riffdb run \
+  --riffdb-socket /run/riffdb/openfga-driver.sock \
+  --riffdb-database openfga \
+  --riffdb-remote-identity-hash "${RIFFDB_REMOTE_HASH}" \
+  --authn-method preshared \
+  --authn-preshared-keys secret-key-1
+```
+
+#### Reliable Cross-System Authorization Writes
+
+When your application stores domain records in its own RiffDB database and
+stores ownership or sharing tuples in OpenFGA, do **not** dual-write both
+systems sequentially inside an HTTP handler—a crash between the two writes
+leaves an inaccessible record or a dangling tuple. Follow RiffDB's
+[Reliable Cross-System Authorization Writes](https://github.com/riffdb/riffdb/blob/main/docs/integrations/RELIABLE-CROSS-SYSTEM-AUTHORIZATION.md)
+cookbook to emit durable outbox intents atomically with entity mutations,
+deliver OpenFGA tuples idempotently with automatic crash recovery, reconcile
+missing tuples, and fence mutations against concurrent authorization changes.
+
+### 3. Programmatic Go Embedding
 
 When embedding in your own Go binary, use `riffdbopenfga.Connect` (or
 `riffdbopenfga.DefaultIdentity`) so you do not need to manually copy the 6
