@@ -4,7 +4,7 @@
 
 Status: complete.
 
-- Pin OpenFGA `v1.23.1` and RiffDB Go runtime `v0.3.1`.
+- Pin OpenFGA `v1.23.1` and RiffDB Go runtime `v0.3.3`.
 - Lock the 21-method upstream interface with a reflection-based surface test.
 - Establish the package boundary, local registry workflow, and stop gates.
 
